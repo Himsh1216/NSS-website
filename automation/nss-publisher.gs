@@ -186,6 +186,33 @@ function previewLatestResponse() {
   Logger.log('--- Instagram ---\n' + instagramText_(post, tags));
 }
 
+/**
+ * Dry run for social media: uploads a sample photo to Buffer and builds the Facebook, Instagram and X posts
+ * for the newest blog post exactly as a real submission would, but saves them as drafts and deletes them again.
+ * Nothing is published. Run it after setup, or whenever the Buffer key or a channel connection changes.
+ */
+function testSocialDrafts() {
+  const posts = getBlog_().posts.slice().sort((x, y) => String(y.isoDate || '').localeCompare(String(x.isoDate || '')));
+  const sample = posts[0];
+  const imageUrl = 'https://raw.githubusercontent.com/' + CONFIG.repo + '/' + CONFIG.branch + '/public/og-image.png';
+  const created = [];
+  const lines = publishToSocial_(sample, { hashtags: '' }, imageUrl, postUrl_(sample.id), { draft: true, created: created });
+  created.forEach((id) => {
+    try {
+      const data = buffer_(
+        'mutation DeletePost($input: DeletePostInput!) { deletePost(input: $input) { ' +
+        '... on DeletePostSuccess { id } ... on MutationError { message } } }',
+        { input: { id: id } }
+      );
+      const result = data.deletePost || {};
+      lines.push(result.id ? 'Draft ' + id + ' deleted.' : 'Draft ' + id + ' NOT deleted (' + result.message + '): remove it in Buffer > Drafts.');
+    } catch (err) {
+      lines.push('Draft ' + id + ' NOT deleted (' + err.message + '): remove it in Buffer > Drafts.');
+    }
+  });
+  Logger.log('Dry run with "' + sample.title + '" and the NSS banner as the photo. Nothing was published.\n' + lines.join('\n'));
+}
+
 /* ---------------------------------------------------------- form handlers */
 
 function onEventSubmit(e) {
@@ -470,7 +497,12 @@ function bufferUploadImage_(url, name) {
   throw new Error('Buffer could not take the photo (' + code + '): ' + res.getContentText().slice(0, 200));
 }
 
-function publishToSocial_(post, a, imageUrl, url) {
+/**
+ * Posts to every connected channel through Buffer. With options.draft the posts are saved as Buffer drafts
+ * instead (nothing is published) and their ids are pushed to options.created.
+ */
+function publishToSocial_(post, a, imageUrl, url, options) {
+  const opts = options || {};
   const out = [];
   const tags = hashtags_(a.hashtags);
   let channels;
@@ -489,9 +521,10 @@ function publishToSocial_(post, a, imageUrl, url) {
     const input = {
       channelId: c.id,
       schedulingType: 'automatic',
-      mode: 'shareNow',
+      mode: opts.draft ? 'addToQueue' : 'shareNow',
       assets: assetId ? [{ image: { id: assetId } }] : [],
     };
+    if (opts.draft) input.saveToDraft = true;
     if (service === 'instagram') {
       input.text = instagramText_(post, tags);
       input.metadata = { instagram: { type: 'post', shouldShareToFeed: true } };
@@ -508,7 +541,8 @@ function publishToSocial_(post, a, imageUrl, url) {
         { input: input }
       );
       const result = data.createPost || {};
-      out.push(c.service + ' (' + c.name + '): ' + (result.post ? 'posted' : 'FAILED - ' + result.message));
+      out.push(c.service + ' (' + c.name + '): ' + (result.post ? (opts.draft ? 'draft OK' : 'posted') : 'FAILED - ' + result.message));
+      if (result.post && opts.created) opts.created.push(result.post.id);
     } catch (err) {
       out.push(c.service + ' (' + c.name + '): FAILED - ' + err.message);
     }
