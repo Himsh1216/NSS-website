@@ -44,13 +44,13 @@ const Footer = () => {
         {/* Social Media Icons Section */}
         <div className="row justify-content-center pt-4">
           <div className="col-md-6 text-center">
-            <a href="https://www.facebook.com/NSSIITBhubaneswar/" target="_blank" rel="noopener noreferrer" className="social-icon">
+            <a href="https://www.facebook.com/nssiitbbskhordha" target="_blank" rel="noopener noreferrer" className="social-icon">
               <i className="fab fa-facebook fa-2x"></i>
             </a>
-            <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+            <a href="https://x.com/nssiitbbkhordha" target="_blank" rel="noopener noreferrer" className="social-icon">
               <i className="fab fa-twitter fa-2x"></i>
             </a>
-            <a href="https://www.instagram.com/nssiitbbs/" target="_blank" rel="noopener noreferrer" className="social-icon">
+            <a href="https://www.instagram.com/nss_iitbbs_khordha/" target="_blank" rel="noopener noreferrer" className="social-icon">
               <i className="fab fa-instagram fa-2x"></i>
             </a>
             <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" className="social-icon">
