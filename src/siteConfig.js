@@ -1,8 +1,8 @@
 // Links and contacts used across the site. Edit here, not in the pages.
 export const siteConfig = {
-  // Google Form for new volunteers. Paste the form's "Send" link here once it exists;
-  // until then the Join buttons open an email to the coordinator instead.
-  volunteerFormUrl: '',
+  // Google Form for new volunteers ("Join NSS IIT Bhubaneswar", created by automation/nss-publisher.gs).
+  // If it's emptied, the Join buttons open an email to the coordinator instead.
+  volunteerFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSc56eUHeVObxBP6dXN6Z2k62b4_hv4aWyEn3V_cwFTXRLOC2Q/viewform',
   coordinatorEmail: 'coordinator.nss@iitbbs.ac.in',
   // NSS Coordinator's office number, as listed on iitbbs.ac.in (Professors-in-Charge).
   phone: '0674-713-5720',
