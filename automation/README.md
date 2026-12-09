@@ -66,9 +66,10 @@ Go to Project Settings → Script properties and add:
 ### 6. Check and test
 
 1. Run `checkSetup`. Every line should start with `ok`.
-2. Submit a test event and choose **No, website only**.
-3. Check the result email, then the blog about 2 minutes later.
-4. To remove the test post, delete its entry from `src/data/blogPosts.json` on GitHub.
+2. Run `testSocialDrafts`. It builds the Facebook, Instagram and X posts for the newest blog post as Buffer drafts, then deletes them, so nothing is published. Every channel should say `draft OK`.
+3. Submit a test event and choose **No, website only**.
+4. Check the result email, then the blog about 2 minutes later.
+5. To remove the test post, delete its entry from `src/data/blogPosts.json` on GitHub.
 
 To see exactly what the latest response would post, without posting it, run `previewLatestResponse`.
 
