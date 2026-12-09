@@ -52,6 +52,6 @@ export const teamMentor = [
     id: 'himanshu-sharma',
     name: 'Himanshu Sharma',
     role: 'Team Mentor',
-    image: '/Team_photos/Himanshu_Sharma.jpg',
+    image: '/Team_photos/Himanshu_Sharma.webp',
   },
 ];
